@@ -172,5 +172,10 @@ window.LA_EN = {
  "Ruptura familiar por separación o divorcio.": "Family disruption due to separation or divorce.",
  "Duelo": "Grief",
  "Clínica de salud mental y adicciones": "Clinic for mental health and addictions",
- "Inicio": "Home"
+ "Inicio": "Home",
+ "Internamientos y urgencias:": "Admissions and emergencies:",
+ "Agendar cita:": "Appointments:",
+ "Clínica:": "Clinic:",
+ "Clínica: Calle Palo Alto s/n, Localidad Mesa del Seri": "Clinic: Calle Palo Alto s/n, Localidad Mesa del Seri",
+ "Centro médico: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son.": "Medical center: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son."
 };

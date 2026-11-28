@@ -95,3 +95,6 @@
    Para mostrarlos, copia el PDF a pdf/SALUD_MENTAL_y_ADICCIONES_SEPTIEMBRE.pdf y borra estas dos reglas. */
 a[href$="SALUD_MENTAL_y_ADICCIONES_SEPTIEMBRE.pdf"] { display: none !important; }
 li:has(> a[href$="SALUD_MENTAL_y_ADICCIONES_SEPTIEMBRE.pdf"]) { display: none !important; }
+
+/* Teléfonos del pie en una sola línea */
+footer li a[href^="tel:"] { white-space: nowrap; }
