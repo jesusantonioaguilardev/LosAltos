@@ -177,5 +177,9 @@ window.LA_EN = {
  "Agendar cita:": "Appointments:",
  "Clínica:": "Clinic:",
  "Clínica: Calle Palo Alto s/n, Localidad Mesa del Seri": "Clinic: Calle Palo Alto s/n, Localidad Mesa del Seri",
- "Centro médico: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son.": "Medical center: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son."
+ "Centro médico: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son.": "Medical center: Calle Gral. José María Yáñez 21, San Benito, 83190 Hermosillo, Son.",
+ "Internamientos y urgencias 24/7:": "Admissions and emergencies 24/7:",
+ "Agendar cita para consulta:": "Book a consultation:",
+ "Reproducir video: Presentación Los Altos": "Play video: Los Altos presentation",
+ "Mapa del centro médico Los Altos": "Map of the Los Altos medical center"
 };

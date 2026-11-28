@@ -98,3 +98,15 @@ li:has(> a[href$="SALUD_MENTAL_y_ADICCIONES_SEPTIEMBRE.pdf"]) { display: none !i
 
 /* Teléfonos del pie en una sola línea */
 footer li a[href^="tel:"] { white-space: nowrap; }
+
+/* Video: portada con botón; el reproductor de YouTube se carga al hacer clic */
+.video-fachada { border: 0; padding: 0; margin: 0; cursor: pointer; background: #000; overflow: hidden; border-radius: .5rem; }
+.video-fachada img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.video-fachada:hover img { opacity: .9; }
+.video-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%); border-radius: 14px; background: #ff0000; }
+.video-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.video-fachada:focus-visible { outline: 3px solid #7e8035; outline-offset: 3px; }
+
+/* Tarjetas de contacto del inicio: etiqueta y número sin partirse */
+#home-6 div:has(> span.font-semibold) { flex-wrap: wrap; row-gap: .1rem; align-items: baseline; }
+#home-6 span.font-semibold, #home-6 a[href^="tel:"] { white-space: nowrap; }

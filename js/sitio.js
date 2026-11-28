@@ -205,3 +205,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 })();
+
+/* Video del inicio: muestra la portada y carga el reproductor de YouTube solo al hacer clic. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var boton = e.target.closest('.video-fachada');
+    if (!boton) return;
+    var marco = document.createElement('iframe');
+    marco.src = 'https://www.youtube-nocookie.com/embed/' + boton.getAttribute('data-video') + '?autoplay=1&rel=0';
+    marco.title = boton.getAttribute('aria-label') || 'Video';
+    marco.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    marco.allowFullscreen = true;
+    marco.style.border = '0';
+    boton.replaceWith(marco);
+    marco.focus();
+  });
+})();
