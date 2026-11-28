@@ -154,3 +154,7 @@ footer li a[href^="tel:"] { white-space: nowrap; }
 .la-wsp-opcion:hover, .la-wsp-opcion:focus-visible { background: #e9e6d6; outline: none; }
 .la-wsp-etiqueta { display: block; font-weight: 700; font-size: .95rem; line-height: 1.3; }
 .la-wsp-tel { display: block; color: #7e8035; font-weight: 700; }
+
+/* Tamaño de letra más grande en todo el sitio (todo está en rem, así que escala parejo) */
+html { font-size: 106.25%; }               /* 17 px en celular */
+@media (min-width: 1024px) { html { font-size: 112.5%; } }  /* 18 px en computadora */
