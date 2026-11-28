@@ -181,5 +181,7 @@ window.LA_EN = {
  "Internamientos y urgencias 24/7:": "Admissions and emergencies 24/7:",
  "Agendar cita para consulta:": "Book a consultation:",
  "Reproducir video: Presentación Los Altos": "Play video: Los Altos presentation",
- "Mapa del centro médico Los Altos": "Map of the Los Altos medical center"
+ "Mapa del centro médico Los Altos": "Map of the Los Altos medical center",
+ "Menú": "Menu",
+ "Cerrar menú": "Close menu"
 };

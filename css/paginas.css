@@ -110,3 +110,27 @@ footer li a[href^="tel:"] { white-space: nowrap; }
 /* Tarjetas de contacto del inicio: etiqueta y número sin partirse */
 #home-6 div:has(> span.font-semibold) { flex-wrap: wrap; row-gap: .1rem; align-items: baseline; }
 #home-6 span.font-semibold, #home-6 a[href^="tel:"] { white-space: nowrap; }
+
+/* Panel lateral del menú (celular y tableta) */
+.la-menu { position: fixed; inset: 0; z-index: 70; }
+.la-menu[hidden] { display: none; }
+.la-menu-fondo { position: absolute; inset: 0; background: rgba(17, 24, 39, .45); opacity: 0; transition: opacity .25s ease; }
+.la-menu-cuerpo {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 22rem); background: #fff;
+  box-shadow: -12px 0 32px -12px rgba(0, 0, 0, .35); transform: translateX(100%); transition: transform .25s ease;
+  display: flex; flex-direction: column; overflow-y: auto; padding: 1rem 1.25rem 1.5rem;
+}
+.la-menu.abierto .la-menu-fondo { opacity: 1; }
+.la-menu.abierto .la-menu-cuerpo { transform: none; }
+.la-menu-cabeza { display: flex; align-items: center; justify-content: space-between; padding-bottom: .75rem; border-bottom: 1px solid #ebe7da; }
+.la-menu-logo svg { height: 2.1rem; width: auto; display: block; }
+.la-menu-cerrar { background: none; border: 0; padding: .4rem; color: #3d441d; cursor: pointer; line-height: 0; border-radius: .4rem; }
+.la-menu-enlaces a { display: block; padding: .95rem .25rem; border-bottom: 1px solid #ebe7da; font-size: 1.15rem; color: #3d441d; text-decoration: none; }
+.la-menu-enlaces a:hover, .la-menu-enlaces a:focus-visible { color: #7e8035; }
+.la-menu-contacto { margin-top: 1.5rem; background: #f4f2e8; border-radius: .75rem; padding: .9rem 1rem; }
+.la-menu-contacto p { margin: .45rem 0; }
+.la-menu-contacto span { display: block; font-size: .9rem; font-weight: 700; color: #3d441d; }
+.la-menu-contacto a { color: #7e8035; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.la-menu-pie { margin-top: auto; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 1.75rem; color: #3d441d; }
+.la-menu-pie svg { width: 1.75rem; height: 1.75rem; }
+@media (prefers-reduced-motion: reduce) { .la-menu-fondo, .la-menu-cuerpo { transition: none; } }

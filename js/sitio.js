@@ -192,8 +192,84 @@
     });
   }
 
+  /* ---------- Panel lateral (menú en celular y tableta) ---------- */
+  function crearPanel() {
+    var cabecera = document.querySelector('header');
+    var botonMenu = Array.prototype.find.call(cabecera.querySelectorAll('button'), function (b) { return /men[uú]/i.test(b.textContent); });
+    if (!botonMenu) return;
+    var panel = document.createElement('div');
+    panel.className = 'la-menu';
+    panel.id = 'la-menu';
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="la-menu-fondo"></div>' +
+      '<div class="la-menu-cuerpo" role="dialog" aria-modal="true" aria-label="Menú">' +
+      '<div class="la-menu-cabeza"><a class="la-menu-logo" href="./" aria-label="Los Altos"></a>' +
+      '<button type="button" class="la-menu-cerrar" aria-label="Cerrar menú">' +
+      '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>' +
+      '<nav class="la-menu-enlaces"></nav>' +
+      '<div class="la-menu-contacto">' +
+      '<p><span>Internamientos y urgencias:</span><a href="tel:+526621387801">(662) 138 7801</a></p>' +
+      '<p><span>Agendar cita para consulta:</span><a href="tel:+526623800030">(662) 380 0030</a></p></div>' +
+      '<div class="la-menu-pie"></div></div>';
+
+    var logo = cabecera.querySelector('h1 a svg');
+    if (logo) panel.querySelector('.la-menu-logo').appendChild(logo.cloneNode(true));
+    var enlaces = panel.querySelector('.la-menu-enlaces');
+    cabecera.querySelectorAll('nav a').forEach(function (a) {
+      var copia = a.cloneNode(true);
+      copia.removeAttribute('class');
+      enlaces.appendChild(copia);
+    });
+    var pie = panel.querySelector('.la-menu-pie');
+    var redes = cabecera.querySelector('a[href*="facebook"]');
+    if (redes) pie.appendChild(redes.parentElement.cloneNode(true));
+    var bandera = cabecera.querySelector('a.text-2xl');
+    if (bandera) pie.appendChild(bandera.parentElement.cloneNode(true));
+    document.body.appendChild(panel);
+
+    var cuerpo = panel.querySelector('.la-menu-cuerpo');
+    var cerrarBoton = panel.querySelector('.la-menu-cerrar');
+    botonMenu.setAttribute('aria-controls', 'la-menu');
+    botonMenu.setAttribute('aria-expanded', 'false');
+
+    function abrirPanel() {
+      panel.hidden = false;
+      document.documentElement.classList.add('la-sin-scroll');
+      botonMenu.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { panel.classList.add('abierto'); });
+      setTimeout(function () { cerrarBoton.focus(); }, 50);
+    }
+    function cerrarPanel() {
+      if (panel.hidden) return;
+      panel.classList.remove('abierto');
+      document.documentElement.classList.remove('la-sin-scroll');
+      botonMenu.setAttribute('aria-expanded', 'false');
+      setTimeout(function () { panel.hidden = true; }, 260);
+      botonMenu.focus();
+    }
+    botonMenu.addEventListener('click', abrirPanel);
+    cerrarBoton.addEventListener('click', cerrarPanel);
+    panel.querySelector('.la-menu-fondo').addEventListener('click', cerrarPanel);
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('.la-menu-enlaces a, .la-menu-contacto a, .la-menu-logo')) cerrarPanel();
+    });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') cerrarPanel();
+      if (e.key === 'Tab') { // mantiene el foco dentro del panel
+        var f = Array.prototype.filter.call(cuerpo.querySelectorAll('a, button'), function (el) { return el.offsetParent !== null; });
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
+    });
+    // Si la pantalla se agranda (menú de escritorio visible), cierra el panel
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) cerrarPanel(); });
+  }
+
   /* ---------- Inicio ---------- */
   function iniciar() {
+    crearPanel();
     prepararLupas();
     recolectar();
     crearBuscador();
