@@ -267,8 +267,65 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 1024) cerrarPanel(); });
   }
 
+  /* ---------- Botón flotante de WhatsApp: elige urgencias o cita ---------- */
+  var WSP = [
+    { clase: 'urgencias', numero: '526621387801', etiqueta: 'Internamientos y urgencias', tel: '(662) 138 7801',
+      es: 'Hola, necesito información sobre internamiento o una urgencia.', en: 'Hello, I need information about an admission or an emergency.' },
+    { clase: 'cita', numero: '526623800030', etiqueta: 'Agendar cita para consulta', tel: '(662) 380 0030',
+      es: 'Hola, quiero agendar una cita para consulta.', en: 'Hello, I would like to book a consultation.' }
+  ];
+  function crearWhatsApp() {
+    var boton = document.querySelector('button.rounded-full.w-16');
+    if (!boton) return;
+    var menu = document.createElement('div');
+    menu.className = 'la-wsp';
+    menu.id = 'la-wsp';
+    menu.hidden = true;
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-label', 'Escríbenos por WhatsApp');
+    menu.innerHTML = '<p class="la-wsp-titulo">Escríbenos por WhatsApp</p>' + WSP.map(function (o) {
+      return '<a class="la-wsp-opcion" data-clase="' + o.clase + '" href="https://wa.me/' + o.numero + '" target="_blank" rel="noopener">' +
+        '<span class="la-wsp-etiqueta">' + o.etiqueta + '</span><span class="la-wsp-tel">' + o.tel + '</span></a>';
+    }).join('');
+    document.body.appendChild(menu);
+    boton.setAttribute('aria-label', 'Escríbenos por WhatsApp');
+    boton.setAttribute('aria-haspopup', 'dialog');
+    boton.setAttribute('aria-controls', 'la-wsp');
+    boton.setAttribute('aria-expanded', 'false');
+
+    function abrirWsp() {
+      var r = boton.getBoundingClientRect();
+      menu.style.right = Math.max(12, window.innerWidth - r.right) + 'px';
+      menu.style.bottom = (window.innerHeight - r.top + 12) + 'px';
+      // Mensaje ya escrito en el idioma activo
+      var en = document.documentElement.lang.indexOf('en') === 0;
+      menu.querySelectorAll('.la-wsp-opcion').forEach(function (a) {
+        var o = WSP.filter(function (x) { return x.clase === a.getAttribute('data-clase'); })[0];
+        a.href = 'https://wa.me/' + o.numero + '?text=' + encodeURIComponent(en ? o.en : o.es);
+      });
+      menu.hidden = false;
+      boton.setAttribute('aria-expanded', 'true');
+      menu.querySelector('a').focus();
+    }
+    function cerrarWsp(devolverFoco) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      boton.setAttribute('aria-expanded', 'false');
+      if (devolverFoco) boton.focus();
+    }
+    boton.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (menu.hidden) abrirWsp(); else cerrarWsp(true);
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) cerrarWsp(false); });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) cerrarWsp(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarWsp(true); });
+    window.addEventListener('resize', function () { cerrarWsp(false); });
+  }
+
   /* ---------- Inicio ---------- */
   function iniciar() {
+    crearWhatsApp();
     crearPanel();
     prepararLupas();
     recolectar();

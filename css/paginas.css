@@ -134,3 +134,23 @@ footer li a[href^="tel:"] { white-space: nowrap; }
 .la-menu-pie { margin-top: auto; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 1.75rem; color: #3d441d; }
 .la-menu-pie svg { width: 1.75rem; height: 1.75rem; }
 @media (prefers-reduced-motion: reduce) { .la-menu-fondo, .la-menu-cuerpo { transition: none; } }
+
+/* Menú del botón flotante de WhatsApp */
+.la-wsp[hidden] { display: none; }
+.la-wsp {
+  position: fixed; z-index: 60; width: min(18.5rem, calc(100vw - 24px)); background: #fff; border-radius: 1rem;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .35); padding: .9rem; border: 1px solid #ebe7da;
+}
+.la-wsp-titulo { margin: 0 0 .6rem .2rem; font-weight: 700; color: #3d441d; }
+.la-wsp-opcion {
+  display: block; padding: .7rem .9rem .7rem 3rem; border-radius: .75rem; text-decoration: none; position: relative;
+  background: #f4f2e8; color: #3d441d;
+}
+.la-wsp-opcion + .la-wsp-opcion { margin-top: .5rem; }
+.la-wsp-opcion::before {
+  content: ""; position: absolute; left: .85rem; top: 50%; width: 1.5rem; height: 1.5rem; transform: translateY(-50%); border-radius: 50%;
+  background: #25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.5 14.4c-.3-.15-1.75-.86-2-.96-.28-.1-.48-.15-.68.15-.2.3-.78.96-.95 1.16-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.64-.93-2.25-.25-.59-.5-.5-.68-.52h-.58c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48 3 1.3 3 .87 3.58.81.57-.09 1.75-.72 2-1.4.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+.la-wsp-opcion:hover, .la-wsp-opcion:focus-visible { background: #e9e6d6; outline: none; }
+.la-wsp-etiqueta { display: block; font-weight: 700; font-size: .95rem; line-height: 1.3; }
+.la-wsp-tel { display: block; color: #7e8035; font-weight: 700; }
