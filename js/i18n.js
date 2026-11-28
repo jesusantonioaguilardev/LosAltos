@@ -186,5 +186,6 @@ window.LA_EN = {
  "Cerrar menú": "Close menu",
  "Escríbenos por WhatsApp": "Message us on WhatsApp",
  "Internamientos y urgencias": "Admissions and emergencies",
- "Agendar cita para consulta": "Book a consultation"
+ "Agendar cita para consulta": "Book a consultation",
+ "Descargar folleto (PDF)": "Download brochure (PDF, Spanish)"
 };

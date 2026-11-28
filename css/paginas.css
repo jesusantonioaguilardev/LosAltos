@@ -166,3 +166,11 @@ html { font-size: 106.25%; }               /* 17 px en celular */
   #home-5 .lg\:max-w-xs { max-width: 30rem; }
   #home-5 .lg\:max-w-sm { max-width: 30rem; }
 }
+
+/* Botón para descargar el folleto (tarjeta Misión / Visión del inicio) */
+.la-acciones-mision { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.la-folleto {
+  display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 1.25rem; border-radius: .375rem;
+  border: 2px solid #7e8035; color: #3d441d; font-size: 1.05rem; text-decoration: none; transition: background .2s, color .2s;
+}
+.la-folleto:hover, .la-folleto:focus-visible { background: #7e8035; color: #fff; }
