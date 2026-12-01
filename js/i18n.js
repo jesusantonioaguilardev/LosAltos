@@ -187,5 +187,7 @@ window.LA_EN = {
  "Escríbenos por WhatsApp": "Message us on WhatsApp",
  "Internamientos y urgencias": "Admissions and emergencies",
  "Agendar cita para consulta": "Book a consultation",
- "Descargar folleto (PDF)": "Download brochure (PDF, Spanish)"
+ "Descargar folleto (PDF)": "Download brochure (PDF, Spanish)",
+ "Medicina psicosomática y adicciones": "Psychosomatic and addiction medicine",
+ "Cédula profesional 074822": "Professional license 074822"
 };
